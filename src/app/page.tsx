@@ -5,7 +5,7 @@ import About from "../domains/About/About";
 export default function Page() {
   return (
     <div>
-      <NavigationBar />
+      {/* <NavigationBar /> */}
       <main>
         <Header />
         <About />

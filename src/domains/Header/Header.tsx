@@ -21,7 +21,7 @@ export default function Header() {
       <div className="absolute inset-0 bg-black/45" />
 
       {/* Top bar: name + waves */}
-      <div className="absolute left-4 top-4 right-4 flex items-center justify-between">
+      <div className="bg-cream absolute left-4 top-4 right-4 flex items-center justify-between">
         <div className="text-white font-extrabold tracking-wide text-[24px]">
           MATEUSZ ZIELONKA
         </div>
