@@ -1,45 +1,108 @@
+/* --- Tailwind v4 entry --- */
 @import "tailwindcss";
 
-
-@font-face{
-  font-family:'Mighty';
-  src: url('/fonts/Mighty-Souly.otf') format('opentype');
-  font-weight:400;
-  font-style:normal;
-  font-display:swap;
+/* --- Local font (Display) --- */
+@font-face {
+  font-family: "Mighty";
+  src: url("/fonts/Mighty-Souly.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-/* Tailwind layers — DO NOT use @import "tailwindcss" */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-
+/* ---- Base color tokens (edit hexes if needed) ---- */
 :root {
+  /* neutrals */
   --background: #ffffff;
   --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* brand browns / sand / ivory (right column) */
+  --cocoa-900: #5a4a34;
+  --cocoa-700: #524839;
+  --sand-400: #e0cfb4;
+  --sand-200: #f2e9db;
+  --ivory-50:  #ffffff;
+
+  /* blues (left column, dark → light) */
+  --ink-800:   #0f3e5b;  /* deep navy */
+  --sea-600:   #0e5680;  /* rich blue */
+  --blue-mid1:   #5b9dc7;  /* mid blue */
+  --light2:   #c1dff2;  /* pale blue */
+  --ice-100:   #e6f3fb;  /* extra pale */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    /* optional slightly deeper dark variants */
+    --ink-800:   #0c3249;
+    --sea-600:   #0c4769;
+    --cocoa-900: #4a3d2b;
   }
 }
+
+/* ---- Tailwind theme tokens (v4) ---- */
+@theme inline {
+  /* core colors mapped to CSS vars */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* brand palettes (usable as bg-ink-800, text-sea-600, etc.) */
+  --color-ink-800: var(--ink-800);
+  --color-sea-600: var(--sea-600);
+  --color-blue-mid1: var(--blue-mid1);
+  --color-light2: var(--light2);
+  --color-ice-100: var(--ice-100);
+
+  --color-cocoa-900: var(--cocoa-900);
+  --color-cocoa-700: var(--cocoa-700);
+  --color-sand-400:  var(--sand-400);
+  --color-sand-200:  var(--sand-200);
+  --color-ivory-50:  var(--ivory-50);
+
+  /* semantic aliases (so you can use bg-brand, text-accent, etc.) */
+  --color-brand: var(--ink-800);
+  --color-accent: var(--sand-400);
+  --color-surface: var(--ivory-50);
+  --color-muted: var(--ice-100);
+
+  /* typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+               "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* display font: use with class `font-display` */
+  --font-display: "Mighty", var(--font-sans);
+
+  /* type scale tokens (use text-display-*, tracking, etc.) */
+  --text-display-5xl:  clamp(4.25rem, 4vw + 2rem, 4rem);
+
+   --text-h1: clamp(2.25rem, 2vw + 1.5rem, 3.25rem); /* 36–52px */
+    --text-h2: clamp(1.875rem, 1.6vw + 1.2rem, 2.5rem); /* 30–40px */
+    --text-h3: clamp(1.5rem, 1.2vw + 1rem, 2rem);      /* 24–32px */
+    --text-body: 1rem;  /* 16px */
+    --text-small: 0.875rem; /* 14px */
+    --text-xs: 0.75rem; /* 12px */
+}
+
+/* ---- Base element defaults ---- */
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
-html {scroll-behavior: smooth;}
+/* ---- Practical heading presets (utility-friendly) ---- */
+h1, .h1 { @apply font-display leading-tight text-[--text-display-3xl]; }
+h2, .h2 { @apply font-display leading-tight text-[--text-display-2xl]; }
+h3, .h3 { @apply font-display leading-snug  text-[--text-display-xl]; }
 
-
+/* Optional: helpers for brand backgrounds/sections */
+.section-dark  { @apply bg-ink-800 text-ivory-50; }
+.section-sand  { @apply bg-sand-200 text-ink-800; }
+.section-clean { @apply bg-ivory-50 text-ink-800; }
