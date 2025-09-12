@@ -2,15 +2,15 @@
 import Image from "next/image";
 import Waves from "./Waves";
 import Flower from "./Flower";
-import RubberManCutting from "./RubberManCutting";
-import RubberManCuttingFilled from "./RubberManCuttingFilled";
+import RubberManCutting from "../../shared/illustrations/RubberManCutting";
+import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
 
 export default function Header() {
   return (
     <>
     
       {/* MOBILE HERO (≤ md) */}
-      <section id="home" className="relative h-[45rem] w-full overflow-hidden md:hidden">
+      <section id="home" className="relative h-170 w-full overflow-hidden md:hidden">
         <video
           src="/videos/HEADER.mp4"
           autoPlay
@@ -49,7 +49,7 @@ export default function Header() {
            
           </h1>
         </div>
-        <RubberManCutting
+        {/* <RubberManCutting
   className="
     text-blue-mid1
     absolute left-1/2 -translate-x-1/2
@@ -63,7 +63,7 @@ export default function Header() {
     bottom-0 translate-y-1
     w-40 h-auto z-19 pointer-events-none
   "
-/>
+/> */}
       </section>
 
       {/* DESKTOP “UNDER CONSTRUCTION” (≥ md) */}

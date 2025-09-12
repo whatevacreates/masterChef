@@ -1,34 +1,45 @@
 import RubberManCutting from "../../shared/illustrations/RubberManCutting";
 import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
-
+import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="py-10 px-2  mx-auto max-w-[1000px] bg-sand-200 text-center">
-      <h2 className="text-h1 font-semibold text-blue-mid1">hej,</h2>
-      <p className="text-cocoa-700 mt-4 max-w-prose mx-6">
-       jestem Mateusz Zielonka – Surfer Chef. Gotowanie zawsze było moją pasją, choć długo nie wiedziałem, że można z tego żyć. W 2017 roku wygrałem MasterChefa Polska i od tamtej pory kuchnia to moja codzienność.
+    <section id="about" className="bg-sand-200">
+      <div className="mx-auto max-w-[1000px] px-4 py-10">
+        {/* guy (left) + hej (right) — in normal flow */}
+        <div className="grid grid-cols-[auto_1fr] items-end gap-4">
+          <div className="relative w-40 select-none pointer-events-none">
+            <RubberManCuttingFilled className="absolute inset-0 text-sand-200" />
+            <RubberManCutting className="relative text-blue-mid1" />
+          </div>
+          <h2 className="font-display text-display-5xl text-blue-mid1">hej,</h2>
+        </div>
 
-Uwielbiam proste składniki, świeże smaki i dobrą energię przy stole. Poza kuchnią szukam inspiracji na fali, rowerze i w podróży.
+        {/* text */}
+        <p className="mt-6 max-w-prose mx-auto text-center text-cocoa-700">
+          jestem Mateusz Zielonka – Surfer Chef. Gotowanie zawsze było moją pasją,
+          choć długo nie wiedziałem, że można z tego żyć. W 2017 roku wygrałem
+          MasterChefa Polska i od tamtej pory kuchnia to moja codzienność.
+          <br /><br />
+          Uwielbiam proste składniki, świeże smaki i dobrą energię przy stole.
+          Poza kuchnią szukam inspiracji na fali, rowerze i w podróży.
+          <br /><br />
+          To miejsce stworzyłem, żeby dzielić się tym, co kocham najbardziej –
+          jedzeniem i pasją do życia.
+        </p>
 
-To miejsce stworzyłem, żeby dzielić się tym, co kocham najbardziej – jedzeniem i pasją do życia.
-      </p>
-
-              <RubberManCutting
-  className="
-    text-blue-mid1
-    absolute left-1/2 -translate-x-1/2
-    bottom-0 translate-y-1      
-    w-40 h-auto z-20 pointer-events-none
-  "
-/>
-<RubberManCuttingFilled
-  className="
-    absolute left-1/2 -translate-x-1/2
-    bottom-0 translate-y-1
-    w-40 h-auto z-19 pointer-events-none
-  "
-/>
+        {/* photo at the bottom — single wrapper, no overflow, no crop */}
+        <div className="mt-10 relative">
+          <Image
+            src="/images/mateusz.png"
+            alt="Mateusz przy pracy"
+            width={800}                /* keep real aspect; adjust numbers */
+            height={1000}
+            className="mx-auto w-full max-w-[520px] h-auto"
+            priority={false}
+          />
+        </div>
+      </div>
     </section>
   );
 }
