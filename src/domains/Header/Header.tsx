@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import Waves from "./Waves";
+// import Waves from "./Waves";
+import WavesAnimated from "./WavesAnimated";
 import Flower from "./Flower";
 import RubberManCutting from "../../shared/illustrations/RubberManCutting";
 import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
@@ -28,8 +29,14 @@ export default function Header() {
   </div> */}
 
   {/* pushed to the far right; vertical offset won’t affect the text position */}
-  <Waves className="ml-auto h-auto w-18 md:w-40 lg:w-56 mt-6 mr-4" />
+  {/* <Waves className="ml-auto h-auto w-18 md:w-40 lg:w-56 mt-6 mr-4" /> */}
+  <div>
 
+<WavesAnimated className="ml-auto mt-2 mr-4 text-sand-200 z-30 h-auto]" />
+
+  {/* <WavesAnimated className="ml-auto h-auto w-20 md:w-40 lg:w-56 mt-0 mr-4" />
+  <WavesAnimated className="ml-auto h-auto w-20 md:w-40 lg:w-56 mt-0 mr-4" /> */}
+</div>
   
 </div>
      
