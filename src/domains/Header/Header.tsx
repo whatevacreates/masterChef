@@ -30,9 +30,12 @@ export default function Header() {
 
   {/* pushed to the far right; vertical offset won’t affect the text position */}
   {/* <Waves className="ml-auto h-auto w-18 md:w-40 lg:w-56 mt-6 mr-4" /> */}
-  <div>
+  <div className="w-5 h-3">
 
-<WavesAnimated className="ml-auto mt-2 mr-4 text-sand-200 z-30 h-auto]" />
+<WavesAnimated className="mt-2 mr-4  text-sand-200 z-30 w-[30%] " />
+<WavesAnimated className="mt-2 mr-8 text-sand-200 z-30 " />
+<WavesAnimated className="mt-2 mr-8 text-sand-200 z-30 " />
+
 
   {/* <WavesAnimated className="ml-auto h-auto w-20 md:w-40 lg:w-56 mt-0 mr-4" />
   <WavesAnimated className="ml-auto h-auto w-20 md:w-40 lg:w-56 mt-0 mr-4" /> */}
