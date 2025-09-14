@@ -10,7 +10,7 @@ export type WaveConfig = {
 export const waveConfig: WaveConfig = {
   repeat: -1,
   paused: false,
-  speed: 1.2,
+  speed: 0.3,
   snap: 1,
   paddingRight: 0,
   reversed: false,

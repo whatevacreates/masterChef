@@ -11,8 +11,8 @@ type Props = {
 };
 
 export default function WaveOcean({
-  speed = 1,
-  thickness = 20,
+  speed = 0.1,
+  thickness = 32,
   className = "",
   height = 20,
 }: Props) {
@@ -52,7 +52,7 @@ export default function WaveOcean({
       repeat: config.repeat,
       paused: config.paused,
       defaults: { ease: "none" },
-      onReverseComplete: () => { tl.totalTime(tl.rawTime() + tl.duration() * 100); },
+      onReverseComplete: () => { tl.totalTime(tl.rawTime() + tl.duration() * 50); },
     });
 
     const length = arr.length;
