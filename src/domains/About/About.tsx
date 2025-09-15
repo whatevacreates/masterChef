@@ -16,7 +16,7 @@ export default function About() {
         </div>
 
         {/* text */}
-        <p className="mt-6 max-w-prose mx-auto text-center text-cocoa-700">
+        <p className="font-sans font-bold text-body  mt-6 max-w-prose mx-4 text-center text-cocoa-700">
           jestem Mateusz Zielonka – Surfer Chef. Gotowanie zawsze było moją pasją,
           choć długo nie wiedziałem, że można z tego żyć. W 2017 roku wygrałem
           MasterChefa Polska i od tamtej pory kuchnia to moja codzienność.

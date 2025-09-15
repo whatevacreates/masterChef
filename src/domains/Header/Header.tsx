@@ -5,8 +5,13 @@ import WavesAnimated from "./WavesAnimated";
 import Flower from "./Flower";
 import RubberManCutting from "../../shared/illustrations/RubberManCutting";
 import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
+import Link from "next/link"
 
 export default function Header() {
+
+
+
+
   return (
     <>
     
@@ -28,16 +33,13 @@ export default function Header() {
     MATEUSZ ZIElonKa
   </div> */}
 
-  {/* pushed to the far right; vertical offset won’t affect the text position */}
-  {/* <Waves className="ml-auto h-auto w-18 md:w-40 lg:w-56 mt-6 mr-4" /> */}
+  <Link href="/menu" className="inline-block ml-[40%] max-w-[10rem] w-[10rem] " prefetch>
+<div aria-label="Open menu" id="burger-menu"className="inline-block ml-[60%] max-w-[10rem] w-[10rem] overflow-hidden">
 
-
-
-<div className="inline-block ml-[60%] max-w-[10rem] w-[10rem] overflow-hidden">
   <WavesAnimated className="block w-full h-auto mt-2 ml-auto mr-4 text-light2 z-30" />
     <WavesAnimated className="block w-full h-auto mt-2 ml-auto mr-4 text-light2 z-30" />
       <WavesAnimated className="block w-full h-auto mt-2 mr-4 text-light2 z-30" />
-</div>
+</div></Link>
 
 
 

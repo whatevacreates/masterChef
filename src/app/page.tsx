@@ -1,6 +1,6 @@
-import NavigationBar from "../domains/NavBar/NavigationBar";
-import Header from "../domains/Header/Header";
-import About from "../domains/About/About";
+
+import Header from "../domains/header/Header";
+import About from "../domains/about/About";
 
 export default function Page() {
   return (

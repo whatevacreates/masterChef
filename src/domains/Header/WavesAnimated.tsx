@@ -29,23 +29,21 @@ export default function WaveOcean({
 
   const PATH="M13.5,13.5c60.89,0,60.89,50,121.77,50s60.89-50,121.78-50,60.89,50,121.78,50,60.89-50,121.78-50,60.89,50,121.78,50,60.89-50,121.78-50,60.89,50,121.78,50,60.89-50,121.78-50"
 
-//   // ---- make enough tiles for any width
+
   useLayoutEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
 
     const ro = new ResizeObserver(([entry]) => {
       const containerWidth = entry.contentRect.width || 0;
-      // each tile’s pixel width given desired height (preserve aspect)
       const tileW = (W / H) * height;
-      const needed = Math.ceil(containerWidth / tileW) + 2; // one on each side
+      const needed = Math.ceil(containerWidth / tileW) + 2; 
       setTiles(Math.max(needed, 4));
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, [height]);
 
-  // ---- horizontalLoop from your snippet (slightly TS/React-ified)
   function horizontalLoop(items: Element[] | NodeListOf<Element>, config: any = {}) {
     const arr = gsap.utils.toArray(items) as HTMLElement[];
     const tl = gsap.timeline({
@@ -62,7 +60,7 @@ export default function WaveOcean({
     const xPercents: number[] = [];
     let curIndex = 0;
 
-    const pps = (config.speed || 1) * 100; // pixels per second
+    const pps = (config.speed || 1) * 100; 
     const snap =
       config.snap === false
         ? (v: number) => v

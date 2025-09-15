@@ -25,7 +25,7 @@
 
   /* blues (left column, dark → light) */
   --ink-800:   #0f3e5b;  /* deep navy */
-  --sea-600:   #0e5680;  /* rich blue */
+  --sea-600:   #1c3c50;  /* rich blue */
   --blue-mid1:   #5b9dc7;  /* mid blue */
   --light2:   #c1dff2;  /* pale blue */
   --ice-100:   #e6f3fb;  /* extra pale */
@@ -51,7 +51,7 @@
 
   /* brand palettes (usable as bg-ink-800, text-sea-600, etc.) */
   --color-ink-800: var(--ink-800);
-  --color-sea-600: var(--sea-600);
+  --color-blue-dark: var(--sea-600);
   --color-blue-mid1: var(--blue-mid1);
   --color-light2: var(--light2);
   --color-ice-100: var(--ice-100);
@@ -69,13 +69,15 @@
   --color-muted: var(--ice-100);
 
   /* typography */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-               Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
-               "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+               "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* display font: use with class `font-display` */
-  --font-display: "Mighty", var(--font-sans);
+  --font-display: "Mighty";
 
   /* type scale tokens (use text-display-*, tracking, etc.) */
   --text-display-5xl:  clamp(4.25rem, 4vw + 2rem, 4rem);
@@ -83,7 +85,7 @@
    --text-h1: clamp(2.25rem, 2vw + 1.5rem, 3.25rem); /* 36–52px */
     --text-h2: clamp(1.875rem, 1.6vw + 1.2rem, 2.5rem); /* 30–40px */
     --text-h3: clamp(1.5rem, 1.2vw + 1rem, 2rem);      /* 24–32px */
-    --text-body: 1rem;  /* 16px */
+    --text-body: 1.1rem;  /* 16px */
     --text-small: 0.875rem; /* 14px */
     --text-xs: 0.75rem; /* 12px */
 }
