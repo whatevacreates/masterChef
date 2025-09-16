@@ -1,4 +1,7 @@
 /* --- Tailwind v4 entry --- */
+html { scroll-behavior: smooth; }
+
+
 @import "tailwindcss";
 
 /* --- Local font (Display) --- */

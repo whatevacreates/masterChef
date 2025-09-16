@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="bg-sand-200">
+    <section id="about" className="scroll-mt-24 bg-sand-200">
       <div className="mx-auto max-w-[1000px] px-4 py-10">
         {/* guy (left) + hej (right) — in normal flow */}
         <div className="grid grid-cols-[auto_1fr] items-end gap-4">

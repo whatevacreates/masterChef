@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Arrow from "../../shared/components/arrow"
 
 
 export default function Page() {
   return (
-    <main className="bg-blue-dark min-h-screen w-full text-blue-mid1 p-8">
+    <main className="bg-blue-dark min-h-screen w-full text-blue-mid1 p-8 tracking-wide">
   <div className="flex justify-end">
     <Link href="/" aria-label="Close menu">
       <svg
@@ -23,11 +24,11 @@ export default function Page() {
   </div>
 
   <ul className="text-light2 font-sans flex flex-col mt-8 justify-center text-center  items-center text-3xl font-bold tracking-wide">
-  <li><a href="#surfer-chef" className="hover:text-sky-500 transition-colors">Kim jestem</a></li>
+  <li><a href="/#about" className="hover:text-sky-500 transition-colors">Kim jestem</a></li>
   <li>
     
     <ul className="space-y-4 mt-4  text-sand-200 mt-6">
-      <li><a href="#oferta" className="hover:text-sky-500 transition-colors">Współpracujmy:</a></li>
+      <li><a href="#oferta" className="hover:text-sky-500 transition-colors">Współpracujmy:</a><Arrow className="w-2 h-2"/></li>
       <li><a href="#warsztaty" className="hover:text-sky-400 transition-colors">Warsztaty</a></li>
       <li><a href="#eventy" className="hover:text-sky-400 transition-colors">Eventy</a></li>
       <li><a href="#catering" className="hover:text-sky-400 transition-colors">Catering</a></li>
