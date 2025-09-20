@@ -20,15 +20,15 @@ html { scroll-behavior: smooth; }
   --foreground: #171717;
 
   /* brand browns / sand / ivory (right column) */
-  --cocoa-900: #5a4a34;
-  --cocoa-700: #524839;
+  --cocoa-900: #524839;
+  --cocoa-700: #806f54;
   --sand-400: #e0cfb4;
   --sand-200: #f2e9db;
   --ivory-50:  #ffffff;
 
   /* blues (left column, dark → light) */
-  --ink-800:   #0f3e5b;  /* deep navy */
-  --sea-600:   #1c3c50;  /* rich blue */
+  --ink-800:   #1c3c50;  /* deep navy */
+  --sea-600:   #10527c;  /* rich blue */
   --blue-mid1:   #5b9dc7;  /* mid blue */
   --light2:   #c1dff2;  /* pale blue */
   --ice-100:   #e6f3fb;  /* extra pale */

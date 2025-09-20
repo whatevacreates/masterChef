@@ -5,10 +5,10 @@ import Benchmarks from "../benchmarks/Benchmarks"
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 bg-sand-200 w-full">
-      <div className="mx-auto max-w-[1000px] px-4 py-10">
+    <section id="about" className="bg-sand-200 w-full">
+      <div className="w-full pt-6 ">
         {/* guy (left) + hej (right) — in normal flow */}
-        <div className="grid grid-cols-[auto_1fr] items-end gap-4">
+        <div className="grid grid-cols-[auto_1fr] items-end gap-4  px-10">
           <div className="relative w-40 select-none pointer-events-none">
             <RubberManCuttingFilled className="absolute inset-0 text-sand-200" />
             <RubberManCutting className="relative text-blue-mid1" />

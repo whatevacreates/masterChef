@@ -2,6 +2,8 @@
 import Header from "../domains/header/Header";
 import About from "../domains/about/About";
 import OverlayWave from "./OverlayWave";
+import Offer from " @/domains/offer/Offer"
+import Workshop from " @/domains/workshops/Workshops";
 
 export default function Page() {
   return (
@@ -11,7 +13,8 @@ export default function Page() {
         <OverlayWave/>
         <Header />
         <About />
-        {/* other sections... */}
+        <Offer/>
+        <Workshop/>
       </main>
     </div>
   );
