@@ -31,11 +31,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <main id="app-scroll" className="min-h-dvh overflow-y-auto">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${quicksand.variable} antialiased`}
       >
         {children}
       </body>
+      </main>
     </html>
   );
 }

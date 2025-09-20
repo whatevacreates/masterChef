@@ -1,45 +1,69 @@
+"use client"
+
 import Link from "next/link";
-import Arrow from "../../shared/components/arrow"
+import Arrow from "../../shared/components/Arrow"
+import Cross from "../../shared/components/Cross"
+
 
 
 export default function Page() {
+
+  // in the overlay/menu component
+ 
   return (
-    <main className="bg-blue-dark min-h-screen w-full text-blue-mid1 p-8 tracking-wide">
+    <main id="top" className="bg-blue-dark min-h-dvh h-full w-full text-blue-mid1 p-8 tracking-wide">
   <div className="flex justify-end">
     <Link href="/" aria-label="Close menu">
-      <svg
-        viewBox="0 0 16.4 16.4"
-        width={24}
-        height={24}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={3}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <line x1="14.9" y1="1.5" x2="1.5" y2="14.9" />
-        <line x1="14.9" y1="14.9" x2="1.5" y2="1.5" />
-      </svg>
+      <Cross className="w-5 h-5 text-light2"/>
     </Link>
   </div>
 
-  <ul className="text-light2 font-sans flex flex-col mt-8 justify-center text-center  items-center text-3xl font-bold tracking-wide">
-  <li><a href="/#about" className="hover:text-sky-500 transition-colors">Kim jestem</a></li>
-  <li>
-    
-    <ul className="space-y-4 mt-4  text-sand-200 mt-6">
-      <li><a href="#oferta" className="hover:text-sky-500 transition-colors">Współpracujmy:</a><Arrow className="w-2 h-2"/></li>
-      <li><a href="#warsztaty" className="hover:text-sky-400 transition-colors">Warsztaty</a></li>
-      <li><a href="#eventy" className="hover:text-sky-400 transition-colors">Eventy</a></li>
-      <li><a href="#catering" className="hover:text-sky-400 transition-colors">Catering</a></li>
-      <li><a href="#szkolenia" className="hover:text-sky-400 transition-colors">Szkolenia</a></li>
-      <li><a href="#koncepty" className="mb-6 hover:text-sky-400 transition-colors">Koncepty</a></li>
-    </ul>
+  <ul className="text-light2 font-display flex flex-col mt-8 justify-left text-5xl font-bold tracking-wide space-y-4">
+  <li className="flex justify-left items-center gap-2">
+    <a href="/#about" className="hover:text-sky-500 transition-colors">
+      o MNIE
+    </a> 
+    {/* <Arrow className="w-6 h-2" /> */}
   </li>
-  <ul className="mt-8 space-y-4">
-  <li><a href="#przepisy" className="mt-6 hover:text-sky-500 transition-colors">Przepisy</a></li>
-  <li><a href="#lifestyle" className="hover:text-sky-500 transition-colors">Lifestyle</a></li>
-</ul></ul>
+
+  <ul className="text-light2 justify-left mt-6">
+    {/* <li className="flex justify-center items-center gap-2">
+      <a href="#oferta" className="text-blue-mid1 hover:text-sky-500 transition-colors">Współpracujmy</a>
+    </li> */}
+    <li className="flex justify-left items-center ">
+      <a href="#warsztaty" className="hover:text-sky-500 transition-colors">WaRSZTATy</a>
+      {/* <Arrow /> */}
+    </li>
+    <li className="flex items-center ">
+      <a href="#eventy" className="hover:text-sky-500 transition-colors">EvenTy</a>
+      {/* <Arrow  /> */}
+    </li>
+    <li className="flex items-center ">
+      <a href="#catering" className="hover:text-sky-500 transition-colors">CATERInG</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+    <li className="flex  items-center ">
+      <a href="#szkolenia" className="hover:text-sky-500 transition-colors">Szkolenia</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+    <li className="flex items-center ">
+      <a href="#koncepty" className="hover:text-sky-500 transition-colors">Koncepty</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+  </ul>
+
+  <ul className="mt-8">
+    <li className="flex items-center">
+      <a href="#przepisy" className="hover:text-sky-500 transition-colors">PrzEpisy</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+    <li className="flex items-center">
+      <a href="#lifestyle" className="hover:text-sky-500 transition-colors">LiFEstyle</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+  </ul>
+</ul>
+
 </main>
   );
 }

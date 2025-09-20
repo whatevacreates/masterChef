@@ -21,8 +21,8 @@ export default function OverlayWave({ interactive = true }: { interactive?: bool
         el,
         { y: 0, x: 0, rotate: 0 },
         {
-          y: 80,                 // how much it “follows”
-          x: 20,
+          y: 0,                 // how much it “follows”
+          x: 0,
           rotate: 0,
           ease: "none",
           scrollTrigger: {
@@ -47,8 +47,9 @@ export default function OverlayWave({ interactive = true }: { interactive?: bool
         "w-28 md:w-40 select-none"
       ].join(" ")}
     >
+
       {/* If this opens the menu, wrap in Link */}
-     <Link href="/menu" aria-label="Open menu"> 
+     <Link href="/menu#top" aria-label="Open menu" scroll-top> 
         <div className="overflow-hidden">
           <WavesAnimated className="block w-full h-auto mt-2 text-light2" />
           <WavesAnimated className="block w-full h-auto mt-2 text-light2" />

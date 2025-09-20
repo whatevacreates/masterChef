@@ -1,10 +1,11 @@
 import RubberManCutting from "../../shared/illustrations/RubberManCutting";
 import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
 import Image from "next/image";
+import Benchmarks from "../benchmarks/Benchmarks"
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 bg-sand-200">
+    <section id="about" className="scroll-mt-24 bg-sand-200 w-full">
       <div className="mx-auto max-w-[1000px] px-4 py-10">
         {/* guy (left) + hej (right) — in normal flow */}
         <div className="grid grid-cols-[auto_1fr] items-end gap-4">
@@ -39,6 +40,7 @@ export default function About() {
             priority={false}
           />
         </div>
+        <Benchmarks/>
       </div>
     </section>
   );
