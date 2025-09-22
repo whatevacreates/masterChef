@@ -111,3 +111,11 @@ h3, .h3 { @apply font-display leading-snug  text-[--text-display-xl]; }
 .section-dark  { @apply bg-ink-800 text-ivory-50; }
 .section-sand  { @apply bg-sand-200 text-ink-800; }
 .section-clean { @apply bg-ivory-50 text-ink-800; }
+
+
+/*Variables for scrolling
+
+:root { --header-offset: 88px; }          /* your sticky header height */
+.section { scroll-margin-top: var(--header-offset); }
+html { scroll-behavior: smooth; }         /* native smooth scrolling */
+

@@ -1,26 +1,34 @@
 "use client"
 
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Arrow from "../../shared/components/Arrow"
-import Cross from "../../shared/components/Cross"
-
-
+import Cross from "../../shared/ui/Cross";
 
 export default function Page() {
 
-  // in the overlay/menu component
+const router = useRouter();
+
+  const close = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back(); // return to previous page/section (keeps scroll/hash)
+    } else {
+      router.push("/#top", { scroll: false }); // fallback if opened directly
+      requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0 }));
+    }
+  };
+
  
   return (
     <main id="top" className="bg-blue-dark min-h-dvh h-full w-full text-blue-mid1 p-8 tracking-wide">
-  <div className="flex justify-end">
-    <Link href="/" aria-label="Close menu">
-      <Cross className="w-5 h-5 text-light2"/>
-    </Link>
-  </div>
+   <div className="flex justify-end">
+        <button onClick={close} aria-label="Close menu">
+          <Cross className="w-5 h-5 text-light2" />
+        </button>
+      </div>
 
   <ul className="text-light2 font-display flex flex-col mt-8 justify-left text-5xl font-bold tracking-wide space-y-4">
   <li className="flex justify-left items-center gap-2">
-    <a href="/#about" className="hover:text-sky-500 transition-colors">
+    <a id="aboout" href="/#about" className="hover:text-sky-500 transition-colors">
       o MNIE
     </a> 
     {/* <Arrow className="w-6 h-2" /> */}
@@ -31,11 +39,11 @@ export default function Page() {
       <a href="#oferta" className="text-blue-mid1 hover:text-sky-500 transition-colors">Współpracujmy</a>
     </li> */}
     <li className="flex justify-left items-center ">
-      <a href="#warsztaty" className="hover:text-sky-500 transition-colors">WaRSZTATy</a>
+      <a href="/#workshops" className="hover:text-sky-500 transition-colors">WaRSZTATy</a>
       {/* <Arrow /> */}
     </li>
     <li className="flex items-center ">
-      <a href="#eventy" className="hover:text-sky-500 transition-colors">EvenTy</a>
+      <a href="#events" className="hover:text-sky-500 transition-colors">EvenTy</a>
       {/* <Arrow  /> */}
     </li>
     <li className="flex items-center ">
@@ -59,6 +67,10 @@ export default function Page() {
     </li>
     <li className="flex items-center">
       <a href="#lifestyle" className="hover:text-sky-500 transition-colors">LiFEstyle</a>
+      {/* <Arrow className="w-6 h-2" /> */}
+    </li>
+    <li className="flex items-center">
+      <a href="#contact" className="hover:text-sky-500 transition-colors">koNtAKt</a>
       {/* <Arrow className="w-6 h-2" /> */}
     </li>
   </ul>

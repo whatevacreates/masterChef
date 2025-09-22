@@ -1,5 +1,5 @@
-import RubberManCutting from "../../shared/illustrations/RubberManCutting";
-import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
+import RubberGuyCutting from "../../shared/illustrations/RubberGuyCutting";
+import RubberGuyCuttingFilled from "../../shared/illustrations/RubberGuyCuttingFilled";
 import Image from "next/image";
 import Benchmarks from "../benchmarks/Benchmarks"
 
@@ -10,8 +10,8 @@ export default function About() {
         {/* guy (left) + hej (right) — in normal flow */}
         <div className="grid grid-cols-[auto_1fr] items-end gap-4  px-10">
           <div className="relative w-40 select-none pointer-events-none">
-            <RubberManCuttingFilled className="absolute inset-0 text-sand-200" />
-            <RubberManCutting className="relative text-blue-mid1" />
+            <RubberGuyCuttingFilled className="absolute inset-0 text-sand-200" />
+            <RubberGuyCutting className="relative text-blue-mid1" />
           </div>
           <h2 className="font-display text-display-5xl text-blue-mid1">hej,</h2>
         </div>
@@ -30,17 +30,19 @@ export default function About() {
         </p>
 
         {/* photo at the bottom — single wrapper, no overflow, no crop */}
-        <div className="mt-10 relative">
+        <div className="mt-8 relative">
           <Image
             src="/images/mateusz.png"
             alt="Mateusz przy pracy"
             width={800}                /* keep real aspect; adjust numbers */
             height={1000}
-            className="mx-auto w-full max-w-[520px] h-auto"
+            className="mx-auto w-full max-w-[520px] h-auto translate-y-[2px]"
             priority={false}
           />
         </div>
-        <Benchmarks/>
+        <div className="block m-0 leading-non">
+        <Benchmarks className="translate-y-[2px]"/>
+        </div>
       </div>
     </section>
   );

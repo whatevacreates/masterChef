@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import WavesAnimated from "../shared/components/WavesAnimated"; // adjust path
+import WavesAnimated from "../shared/ui/WavesAnimated"; // adjust path
 import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);

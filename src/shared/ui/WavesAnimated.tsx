@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import {waveConfig} from "../configs/waveConfig";
+import {waveConfig} from "../config/waveConfig";
 
 type Props = {
   speed?: number;          // 1 == ~100px/s in horizontalLoop

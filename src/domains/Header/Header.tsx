@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 // import Waves from "./Waves";
-import WavesAnimated from "../../shared/components/WavesAnimated";
+import WavesAnimated from "../../shared/ui/WavesAnimated";
 import Flower from "./Flower";
-import RubberManCutting from "../../shared/illustrations/RubberManCutting";
-import RubberManCuttingFilled from "../../shared/illustrations/RubberManCuttingFilled";
+import RubberManCutting from "../../shared/illustrations/RubberGuyCutting";
+import RubberManCuttingFilled from "../../shared/illustrations/RubberGuyCuttingFilled";
 import Link from "next/link"
 
 export default function Header() {
