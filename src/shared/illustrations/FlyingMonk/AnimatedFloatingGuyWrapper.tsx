@@ -2,7 +2,7 @@
 
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import GuyAndVeggiesSVG from "../illustrations/FloatingGuyWithVeggies";
+import GuyAndVeggiesSVG from "./FloatingGuyWithVeggies";
 
 export default function AnimatedGuyAndVeggies({ className }: { className?: string }) {
   const svgRef = useRef<SVGSVGElement | null>(null);

@@ -3,8 +3,8 @@ import Image from "next/image";
 // import Waves from "./Waves";
 import WavesAnimated from "../../shared/ui/WavesAnimated";
 import Flower from "./Flower";
-import RubberManCutting from "../../shared/illustrations/RubberGuyCutting";
-import RubberManCuttingFilled from "../../shared/illustrations/RubberGuyCuttingFilled";
+import RubberManCutting from "../../shared/illustrations/RubberGuyCutting/RubberGuyCutting";
+import RubberManCuttingFilled from "../../shared/illustrations/RubberGuyCutting/RubberGuyCuttingFilled";
 import Link from "next/link"
 
 export default function Header() {

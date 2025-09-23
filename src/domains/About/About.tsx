@@ -1,5 +1,5 @@
-import RubberGuyCutting from "../../shared/illustrations/RubberGuyCutting";
-import RubberGuyCuttingFilled from "../../shared/illustrations/RubberGuyCuttingFilled";
+import RubberGuyCutting from "../../shared/illustrations/RubberGuyCutting/RubberGuyCutting";
+import RubberGuyCuttingFilled from "../../shared/illustrations/RubberGuyCutting/RubberGuyCuttingFilled";
 import Image from "next/image";
 import Benchmarks from "../benchmarks/Benchmarks"
 
