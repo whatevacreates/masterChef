@@ -8,10 +8,7 @@ export type AuraConfig = {
   offsetY?: number;    // base Y offset
 };
 
-export function useAuraAnimation(
-  ref: RefObject<SVGSVGElement | null>,
-  { amplitudeY = 12, duration = 1.6, offsetY = 0 }: AuraConfig = {}
-) {
+export function useAuraAnimation(ref: RefObject<SVGSVGElement | null>, { amplitudeY = 5, duration = 1.6, offsetY = 0 }: AuraConfig = {}) {
   useLayoutEffect(() => {
     const svg = ref.current;
     if (!svg) return;

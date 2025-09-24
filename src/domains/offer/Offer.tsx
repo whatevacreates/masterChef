@@ -3,20 +3,20 @@ import AnimatedGuyAndVeggies from " @/shared/illustrations/FlyingMonk/AnimatedFl
 import FloatingGuyWithVeggies from " @/shared/illustrations/FlyingMonk/FloatingGuyWithVeggies";
 import AnimatedMonk from " @/shared/illustrations/FlyingMonk/AnimatedMonk";
 import AnimatedAura from " @/shared/illustrations/AmbientStrokes/AnimatedAura";
+import AnimatedVeggies from " @/shared/illustrations/veggiesAsOne/AnimatedVeggies";
+import AnimatedVeggiesUp from " @/shared/illustrations/veggiesUpDown/AnimatedVeggiesUp"
 
 export default function Offer() {
   return (
     <section id="offer" className="bg-ink-800 w-full pt-10">
-        <div className="relative flex w-full justify-center items-center w-40 select-none pointer-events-none  pt-4">
-
-{/* <FloatingGuyWithVeggies className="w-72 md:w-72 h-auto py-10" />  */}
-
-       <AnimatedMonk className="w-54 text-blue-mid1 py-10" />
-       <div className="pointer-events-none absolute inset-0 grid place-items-center z-10">
-       <AnimatedAura className="w-40 translate-y-(-8) text-blue-mid1 py-10"/>
-        </div>
-          </div>
-      <div className="mx-auto w-full px-4 py-10">
+        <div className="relative mx-auto flex items-center justify-center w-full  py-4">
+  <AnimatedMonk className="block w-68 text-blue-mid1 p-16" />
+  <div className="pointer-events-none absolute inset-0 flex items-center justify-center  pt-6">
+  {/* <AnimatedVeggies className="w-92 text-blue-mid1 p-16 -translate-y-6" /> */}
+  <AnimatedVeggiesUp  className="w-92 text-blue-mid1 p-16"/>
+</div>
+</div>
+      <div className="mx-auto w-full px-4 py-15">
         {/* guy (left) + hej (right) — in normal flow */}
         <div className="flex items-center w-full justify-center text-center ">
           
