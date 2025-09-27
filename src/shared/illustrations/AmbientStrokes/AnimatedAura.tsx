@@ -21,6 +21,5 @@ export default function AnimatedAura({
   const ref = useRef<SVGSVGElement>(null);
   useAuraAnimation(ref, { amplitudeY, duration, offsetY });
 
-  // no forwardRef — we pass the ref via a dedicated prop
   return <AmbientStrokesSVG svgRef={ref} className={className} strokeWidth={strokeWidth} />;
 }

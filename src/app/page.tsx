@@ -4,7 +4,9 @@ import About from "../domains/about/About";
 import OverlayWave from "./OverlayWave";
 import Offer from " @/domains/offer/Offer"
 import Workshop from " @/domains/workshops/Workshops";
+import { workshops } from "../domains/workshops/data/workshopData";
 import HashScrollController from "../shared/ui/HashScrollController";
+import WorkshopScroller from " @/domains/workshops/WorkshopScroller";
 
 export default function Page() {
   return (
@@ -16,7 +18,8 @@ export default function Page() {
         <Header />
         <About />
         <Offer/>
-        <Workshop/>
+        <WorkshopScroller items={workshops} />
+        {/* <Workshop/> */}
       </main>
     </div>
   );
