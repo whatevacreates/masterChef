@@ -29,7 +29,7 @@ export default function WorkshopScroller({ items }: { items: Workshop[] }) {
       {items.map((w, i) => (
         <div key={i} className="contents">
           <WorkshopImage {...w.image} priority={i === 0} />
-          <WorkshopText {...w.text} />
+          <WorkshopText {...w.text}/>
         </div>
       ))}
     </div>
