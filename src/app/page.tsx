@@ -19,6 +19,8 @@ export default function Page() {
         <About />
         <Offer/>
         <WorkshopScroller items={workshops} />
+         <WorkshopScroller items={workshops} />
+          <WorkshopScroller items={workshops} />
         {/* <Workshop/> */}
       </main>
     </div>

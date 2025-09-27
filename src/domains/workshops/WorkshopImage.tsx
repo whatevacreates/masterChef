@@ -16,7 +16,7 @@ export default function WorkshopImage(props: {
         w-[85vw] sm:w-[520px] md:w-[640px]
       "
     >
-      <div className="mask-wave">
+      <div className="rounded-tl-[40vw] rounded-tr-[10vw]  rounded-bl-[10vw]  rounded-br-[40vw] overflow-hidden">
         <Image
           src={src}
           alt={alt}
