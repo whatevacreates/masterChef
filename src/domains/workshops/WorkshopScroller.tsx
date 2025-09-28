@@ -5,18 +5,12 @@ import WorkshopText from "./WorkshopText";
 export default function WorkshopScroller({ items }: { items: Workshop[] }) {
   return (
 
-    <section id="workshops" className="bg-sand-200 w-full">
-      <div className="mx-auto w-full px-4 py-10 text-center">
-        <h2 className="font-display text-display-5xl text-blue-mid1">1. Warsztaty</h2>
-        <p className="font-sans font-bold text-body mt-6 max-w-prose mx-auto text-cocoa-700">
-          Współpracuję z markami, firmami i osobami prywatnymi, tworząc wyjątkowe doświadczenia kulinarne…
-        </p>
-      </div>
-
+    // <section id="workshops" className="bg-ink-800 w-full">
+    <section id="workshops" className="bg-blue-mid1 w-full">
     <div
       className="
-        relative -mx-4 px-4 pb-10
-        flex gap-6 overflow-x-auto overflow-y-hidden
+        relative 
+        flex overflow-x-auto overflow-y-hidden
         [scroll-snap-type:x_mandatory]
       "
       style={{ WebkitOverflowScrolling: "touch" }}
@@ -24,7 +18,7 @@ export default function WorkshopScroller({ items }: { items: Workshop[] }) {
     >
       {/* gradient hints at edges */}
       <div className="pointer-events-none absolute left-0 top-0 h-full " />
-      <div className="pointer-events-none absolute right-0 top-0 h-full" />
+      <div className="pointer-events-none absolute right-0 top-0 h-full " />
 
       {items.map((w, i) => (
         <div key={i} className="contents">

@@ -4,12 +4,17 @@ export default function WorkshopText(props: { title: string; body: string }) {
     <article
       className="
         snap-start shrink-0
-        w-[60vw] sm:w-[520px] md:w-[640px]
-        flex flex-col justify-center mr-20
+        w-full
+        flex flex-col justify-center pl-[3rem] pr-[8rem]
       "
     >
-      <p className="font-sans font-bold  text-2xl text-blue-mid1 mb-3">{title}</p>
-      <p className="font-sans font-bold text-body text-cocoa-700">{body}</p>
+
+  <svg className="mb-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 12" width="100" height="12">
+  <rect width="80" height="8" rx="4" fill="#f2e9db" />
+</svg>
+
+      <p className="font-sans font-bold  text-2xl text-blue-dark mb-3">{title}</p>
+      <p className="font-sans font-bold text-body text-cocoa-700 text-sand-200">{body}</p>
     </article>
   );
 }

@@ -1,22 +1,27 @@
 import Image from "next/image";
 
-export default function WorkshopImage(props: {
+export default function WorkshopImage({
+  src,
+  alt,
+  width = 1280,
+  height = 1280,
+  priority,
+}: {
   src: string;
   alt: string;
   width?: number;
   height?: number;
   priority?: boolean;
 }) {
-  const { src, alt, width = 1280, height = 960, priority } = props;
-
   return (
     <figure
       className="
         snap-start shrink-0
-        w-[85vw] sm:w-[520px] md:w-[640px]
+        w-full
+        sm:-mr-[96px] md:-mr-[128px]  
       "
     >
-      <div className="rounded-tl-[40vw] rounded-tr-[10vw]  rounded-bl-[10vw]  rounded-br-[40vw] overflow-hidden">
+      <div className="overflow-hidden [clip-path:circle(100%_at_50%_100%)]">
         <Image
           src={src}
           alt={alt}
