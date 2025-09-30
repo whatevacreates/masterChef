@@ -16,7 +16,7 @@ html { scroll-behavior: smooth; }
 /* ---- Base color tokens (edit hexes if needed) ---- */
 :root {
   /* neutrals */
-  --background: #ffffff;
+  --background: #fcfbf9;
   --foreground: #171717;
 
   /* brand browns / sand / ivory (right column) */
@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; }
   --cocoa-700: #806f54;
   --sand-400: #e0cfb4;
   --sand-200: #f2e9db;
-  --ivory-50:  #ffffff;
+  --ivory-50:  #fcfbf9;
 
   /* blues (left column, dark → light) */
   --ink-800:   #1c3c50;  /* deep navy */
