@@ -2,7 +2,7 @@
 import AnimatedMonk from " @/shared/illustrations/FlyingMonk/AnimatedMonk";
 import AnimatedVeggiesUp from " @/shared/illustrations/veggiesUpDown/AnimatedVeggiesUp";
 import SmartVideo from " @/shared/templates/videos";
-import Dish1 from "./Dish1";
+import RecipeStripe from "./ShowRecipeStripe";
 
 export default function Recipes() {
   return (
@@ -23,67 +23,55 @@ export default function Recipes() {
         </p>
       </div>
 
-{/*       
-      <div className="relative flex">
-        <h3 className="absolut">szakszuka</h3>
 
-      <SmartVideo
-        webm="/videos/szakszuka.webm"
-        width={480}
-        height={480}
-        className="rounded-2xl absolut"
-        loopCount={3}
-      />
-</div> */}
-
-
-
-<div className="relative w-[480px]">
-  <div id="recipe" className="relative w-[480px]">
+<div className="relative w-full flex justify-center">
+  {/* Video */}
   <SmartVideo
     webm="/videos/szakszuka.webm"
     mp4="/videos/szakszuka.mp4"
     width={480}
     height={480}
-    className=""                
+    className="w-full h-auto"
   />
-</div>
 
-  {/* <h3
-    className="
-      absolute inset-0 flex items-center justify-center
-      text-white font-display text-4xl sm:text-5xl
-      drop-shadow-lg
-    "
-  >
-    szakszuka
-  </h3> */}
+  {/* Title overlay */}
+  {/* <h1 className="absolute inset-0 flex items-center justify-center font-display text-5xl  text-white z-10">
+    Szakszuka
+  </h1> */}
 </div>
 
 
+<div className="w-full">
+      <RecipeStripe
+        title="Szakszuka"
+        defaultOpen={false}/>
+    </div>
 
 
-      <Dish1
-        title="Gniazdka z ciasta filo z porem, cukinią, szpinakiem i jajkiem"
-        hero={null}
-        ingredients={[
-          "ciasto filo (arkusze)",
-          "50 g masła (roztopionego)",
-          "1 por (pokrojony)",
-          "100 g małej cukinii (starta na grubych oczkach)",
-          "100 g świeżego szpinaku (posiekany)",
-          "świeży parmezan",
-          "1 jajko",
-          "sezam",
-          "sól i pieprz",
-        ]}
-        steps={[
-          { title: "Przygotowanie farszu", items: ["…", "…", "…"] },
-          { title: "Przygotowanie ciasta filo", items: ["…", "…", "…"] },
-          { title: "Pieczenie", items: ["…", "…", "…"] },
-          { title: "Podanie", items: ["…"] },
-        ]}
-      />
+    <div className="relative w-full flex justify-center">
+  {/* Video */}
+  <SmartVideo
+    webm="/videos/szakszuka.webm"
+    mp4="/videos/szakszuka.mp4"
+    width={480}
+    height={480}
+    className="w-full h-auto"
+  />
+
+  {/* Title overlay */}
+  {/* <h1 className="absolute inset-0 flex items-center justify-center font-display text-5xl  text-white z-10">
+    Szakszuka
+  </h1> */}
+</div>
+
+
+<div className="w-full">
+      <RecipeStripe
+        title="Szakszuka"
+        defaultOpen={false}/>
+    </div>
+
+    
     </section>
   );
 }

@@ -1,0 +1,8 @@
+{
+  "domains/recipes/ShowRecipeStripe.tsx -> ./Dish1": {
+    "id": "domains/recipes/ShowRecipeStripe.tsx -> ./Dish1",
+    "files": [
+      "static/chunks/_app-pages-browser_src_domains_recipes_Dish1_tsx.js"
+    ]
+  }
+}
