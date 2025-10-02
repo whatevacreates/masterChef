@@ -12,15 +12,15 @@ set -euo pipefail
 ### ─────────────────────────────────────────────────────────────────────────────
 
 # Docker / image
-DOCKER_USER="${DOCKER_USER:-your-dockerhub-username}"   # <-- set your Docker Hub username
-APP_NAME="${APP_NAME:-mateusz-web}"
+DOCKER_USER="${DOCKER_USER:-evaprzybyla}"   # <-- set your Docker Hub username
+APP_NAME="${APP_NAME:-mat-web}"
 TAG="${TAG:-v1}"
-IMAGE="docker.io/${DOCKER_USER}/${APP_NAME}:${TAG}"
+IMAGE="docker.io/${DOCKER_USER}/${APP_NAME}:${TAG}"y
 
 # Cloud Run / GCP
-GCP_PROJECT="${GCP_PROJECT:-YOUR_GCP_PROJECT_ID}"       # <-- set your GCP project id
+GCP_PROJECT="${GCP_PROJECT:-mat-web-473922}"       # <-- set your GCP project id
 REGION="${REGION:-europe-central2}"                     # europe-central2 = Warsaw (pick what you want)
-SERVICE="${SERVICE:-mateusz-web}"
+SERVICE="${SERVICE:-mat-web}"
 PORT="${PORT:-8080}"
 
 # Comma-separated KEY=VAL pairs for Cloud Run env vars (leave empty if none)
