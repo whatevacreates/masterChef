@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Script from "next/script";
+import Copy from " @/shared/ui/Copy"
 
 type Step = { title: string; items: string[] };
 type Hero = { src: string; alt: string; width: number; height: number };
@@ -24,7 +25,7 @@ export default function Dish1({
   time = "25–30 min pieczenia",
   hero = null,
   ingredients,
-  steps,
+  steps = [],
   seoDescription = "Chrupiące gniazdka z ciasta filo z porem, cukinią, szpinakiem i jajkiem.",
 }: Dish1Props) {
   const jsonLd = {
@@ -41,8 +42,45 @@ export default function Dish1({
     recipeInstructions: steps.flatMap((s) => s.items),
   };
 
+
+    steps = [
+  {
+    title: "Przygotowanie farszu",
+    items: [
+      "Na patelni rozgrzej 1–2 łyżki masła. Dodaj pokrojony por i smaż przez kilka minut, aż zmięknie, dodaj posiekany rozmaryn.",
+      "Dodaj startą cukinię i smaż przez kolejne 3–4 minuty, aż odparuje nadmiar wody.",
+      "Na koniec dodaj posiekany szpinak. Dopraw solą i pieprzem. Smaż jeszcze chwilę, aż szpinak zwiędnie. Odstaw do ostudzenia.",
+    ],
+  },
+  {
+    title: "Przygotowanie ciasta filo",
+    items: [
+      "Rozgrzej piekarnik do 180°C.",
+      "Weź jeden arkusz ciasta filo i posmaruj go roztopionym masłem.",
+      "Zwiń ciasto w harmonijkę, aby uzyskać fałdy.",
+      "Zawiń harmonijkę w kółko, tworząc kształt gniazdka. Do środka dodaj farsz i w środek wbij jedno jajko.",
+    ],
+  },
+  {
+    title: "Pieczenie",
+    items: [
+      "Ułóż wianuszki na blasze do pieczenia wyłożonej papierem pergaminowym.",
+      "Posmaruj wierzch roztopionym masłem i posyp sezamem.",
+      "Piecz w piekarniku przez około 25–30 minut, aż ciasto będzie złociste i chrupiące.",
+    ],
+  },
+  {
+    title: "Podanie",
+    items: [
+      "Po upieczeniu, pozwól szakszuce lekko ostygnąć i podawaj na ciepło.",
+    ],
+  },
+];
+
+
+ 
   return (
-    <article className="bg-sand-200 text-cocoa-700">
+    <article className="bg-sand-200 text-cocoa-700 flex flex-col items-center text-center px-5 sm:px-6 md:px-8">
       {/* SEO */}
       <Script
         id="recipe-jsonld"
@@ -51,30 +89,66 @@ export default function Dish1({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Head */}
-      <header className="mx-auto max-w-[880px] px-5 sm:px-6 md:px-8 pt-10 pb-6 text-center">
-        {/* tiny waves accent (optional) */}
-        <div className="flex justify-end mb-2">
+      {/* HEADER */}
+      <header className="max-w-[880px] w-full pt-10 pb-6">
+        {/* tiny waves accent */}
+        {/* <div className="flex justify-center mb-4">
           <svg width="76" height="24" viewBox="0 0 76 24" className="text-blue-mid1">
-            <path d="M2 12c6 0 6-8 12-8s6 8 12 8 6-8 12-8 6 8 12 8 6-8 12-8"
-                  fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+            <path
+              d="M2 12c6 0 6-8 12-8s6 8 12 8 6-8 12-8 6 8 12 8 6-8 12-8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
           </svg>
-        </div>
-
-        <h1 className="font-display text-blue-mid1 text-4xl sm:text-5xl leading-tight tracking-tight">
-          {title}
+        </div> */}
+       <h1 className="font-bold text-blue-mid1 text-5xl leading-tight tracking-tight">
+         szakszuka
         </h1>
+     <div className="grid place-items-center my-2">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 392 50"           // <-- matches path width
+    width="220"
+    height="50"
+    fill="none"
+    stroke="#5b9dc7"
+    strokeWidth="10"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="block"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <path
+      d="
+        M0 25
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+        c 28 -10 28 10 56 0
+      "
+    />
+  </svg>
+</div>
+
+        <p className="mt-4 font-sans font-bold text-blue-mid1 text-2xl sm:text-5xl leading-tight tracking-tight">
+          {title}
+        </p>
 
         <p className="mt-4 text-lg sm:text-xl text-cocoa-700/90">
-          Porcje: <span className="font-semibold text-cocoa-700">{servings}</span> ·
-          &nbsp;Piekarnik: <span className="font-semibold text-cocoa-700">{oven}</span> ·
-          &nbsp;Czas: <span className="font-semibold text-cocoa-700">{time}</span>
+          Porcje: <span className="font-semibold text-cocoa-700">{servings}</span> ·&nbsp;
+          Piekarnik: <span className="font-semibold text-cocoa-700">{oven}</span> ·&nbsp;
+          Czas: <span className="font-semibold text-cocoa-700">{time}</span>
         </p>
       </header>
 
-      {/* Hero (simple, soft) */}
+      {/* HERO IMAGE */}
       {hero && (
-        <figure className="mx-auto max-w-[880px] px-5 sm:px-6 md:px-8 mb-10">
+        <figure className="max-w-[880px] w-full mb-10">
           <div className="overflow-hidden rounded-2xl">
             <Image
               src={hero.src}
@@ -88,48 +162,54 @@ export default function Dish1({
         </figure>
       )}
 
-      {/* Ingredients */}
-      <section className="flex mx-auto max-w-[760px] px-5 sm:px-6 md:px-8 mb-10 items-center">
-        <h2 className="text-blue-mid1 text-2xl sm:text-3xl font-display mb-3">Składniki</h2>
+      {/* INGREDIENTS */}
+      <section className="font-sans font-bold max-w-[760px] w-full mb-10 flex flex-col items-center text-center">
+        <div className="flex items-center justify-center gap-3 mb-6">
+          <p className="text-blue-mid1 text-2xl sm:text-3xl ">Składniki</p>
+          <Copy className="text-blue-mid1 w-8 h-8" />
+        </div>
+
         <ul className="space-y-2 text-lg">
           {ingredients.map((ing, i) => (
-            <li key={i} className="flex gap-3 items-start">
-              <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-blue-mid1" />
+            <li key={i} className="flex justify-center items-center gap-3">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-mid1" />
               <span>{ing}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Steps */}
-      <section className="mx-auto max-w-[760px] px-5 sm:px-6 md:px-8 pb-14">
-        <h2 className="text-blue-mid1 text-2xl sm:text-3xl font-display mb-4">Przygotowanie</h2>
+      {/* STEPS */}
+      <section className="max-w-[760px] w-full pb-14 flex flex-col items-center text-center">
+        <h2 className="text-blue-mid1 text-2xl sm:text-3xl  mb-6">
+          Przygotowanie
+        </h2>
+<ol className="space-y-7 w-80% px-[1rem] ">
+  {steps.map((step, idx) => (
+    <li key={idx} className="flex flex-col items-center">
+      <p className="text-blue-mid1  text-xl mb-3">
+        {idx + 1}. {step.title}
+      </p>
 
-        <ol className="space-y-7">
-          {steps.map((step, idx) => (
-            <li key={idx}>
-              <p className="text-blue-mid1 font-display text-xl mb-2">
-                {idx + 1}. {step.title}
-              </p>
-              <ul className="space-y-2 text-lg">
-                {step.items.map((t, j) => (
-                  <li key={j} className="flex gap-3 items-start">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-blue-mid1" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        {/* footer hashtag, quiet */}
-        <div className="mt-10 text-center">
-          <span className="inline-block rounded-full px-3 py-1 text-blue-mid1 bg-blue-mid1/10 text-sm font-semibold">
-            {hashtag}
-          </span>
-        </div>
+      {/* Fix: list-none on <ul> + no padding-left */}
+    <ul className="list-none m-0 p-0 space-y-3">
+  {step.items.map((t, j) => (
+    <li key={j} className="relative pl-6 text-lg leading-relaxed text-cocoa-700">
+      {/* blue dot marker, perfectly centered to the text line */}
+      <span
+        aria-hidden="true"
+        className="absolute left-1.5 top-[0.82em] -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-blue-mid1"
+      />
+      <span className="block">{t}</span>
+    </li>
+  ))}
+</ul>
+    </li>
+  ))}
+</ol>
       </section>
     </article>
   );
+
+
 }
