@@ -1,10 +1,13 @@
 'use client';
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Script from "next/script";
 import CopyUI from " @/shared/ui/Copy"
 import { useCallback, useMemo, useState } from 'react';
 import { copyTextMobileSafe } from './CopyTextMobile';
+import WaveLine from " @/shared/ui/WaveLine";
+import DocEyeClose from " @/shared/icons/DocEyeClose";
 
 
 
@@ -50,12 +53,15 @@ export default function Dish1({
 
 
   const [copied, setCopied] = useState<null | 'ok' | 'err'>(null);
+  const [close, setClose] = useState(false);
 
   // What we copy (adjust bullets/format to your needs)
   const toCopy = useMemo(
     () => ingredients.map((x) => `• ${x}`).join('\n'),
     [ingredients]
   );
+
+  const toggle = () => setClose(c => !c);
 
   const handleCopy = useCallback(async () => {
     try {
@@ -118,7 +124,7 @@ export default function Dish1({
 
  
   return (
-    <article className="bg-sand-200 text-cocoa-700 flex flex-col items-center text-center px-5 sm:px-6 md:px-8">
+    <article className={`bg-sand-200 text-cocoa-700 flex flex-col items-center text-center px-5 sm:px-6 md:px-8 ${close ? "hidden" : ""} `}>
       {/* SEO */}
       <Script
         id="recipe-jsonld"
@@ -146,32 +152,7 @@ export default function Dish1({
         </h1>
      <div className="grid place-items-center">
     {/* wave */}
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 392 50"           // <-- matches path width
-    width="220"
-    height="50"
-    fill="none"
-    stroke="#5b9dc7"
-    strokeWidth="10"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="block"
-    preserveAspectRatio="xMidYMid meet"
-  >
-    <path
-      d="
-        M0 25
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-        c 28 -10 28 10 56 0
-      "
-    />
-  </svg>
+  <WaveLine/>
 </div>
 
         <p className="mt-4 font-sans font-bold text-blue-mid1 text-2xl sm:text-5xl leading-tight tracking-tight">
@@ -205,7 +186,18 @@ export default function Dish1({
       <section className="font-sans font-bold max-w-[760px] w-full mb-10 flex flex-col items-center text-center">
         <div className="flex items-center justify-center gap-3 mb-6">
           <p className="text-blue-mid1 text-2xl sm:text-3xl ">Składniki</p>
-          <CopyUI id="copy" onClick={handleCopy} className="text-blue-mid1 w-8 h-8" />
+         <CopyUI
+  id="copy"
+  onClick={handleCopy}
+  aria-label="Kopiuj składniki"
+  className={
+    `w-8 h-8 transition-all duration-200 ` +
+    (copied === 'ok' ? 'text-light2 scale-110'   // success look
+      : copied === 'err'
+      ? 'text-red-600 shake-2'    // optional error look
+      : 'text-blue-mid1')         // default
+  }
+/>
         </div>
 
         <ul className="space-y-2 text-lg">
@@ -220,13 +212,15 @@ export default function Dish1({
 
       {/* STEPS */}
       <section className="max-w-[760px] w-full pb-14 flex flex-col items-center text-center">
-        <h2 className="text-blue-mid1 text-2xl sm:text-3xl  mb-6">
+        <h2 className="text-blue-mid1 text-5xl sm:text-3xl">
           Przygotowanie
         </h2>
+          <WaveLine className="mb-3"/>
+
 <ol className="space-y-7 w-80% px-[1rem] ">
   {steps.map((step, idx) => (
     <li key={idx} className="flex flex-col items-center">
-      <p className="text-blue-mid1  text-xl mb-3">
+      <p className="text-blue-mid1  text-xl mb-3 font-bold">
         {idx + 1}. {step.title}
       </p>
 
@@ -246,6 +240,7 @@ export default function Dish1({
     </li>
   ))}
 </ol>
+< DocEyeClose type="button" onClick={toggle} className="w-36 h-36 text-blue-mid1"/>
       </section>
     </article>
   );
