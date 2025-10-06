@@ -1,6 +1,12 @@
+'use client';
+
 import Image from "next/image";
 import Script from "next/script";
-import Copy from " @/shared/ui/Copy"
+import CopyUI from " @/shared/ui/Copy"
+import { useCallback, useMemo, useState } from 'react';
+import { copyTextMobileSafe } from './CopyTextMobile';
+
+
 
 type Step = { title: string; items: string[] };
 type Hero = { src: string; alt: string; width: number; height: number };
@@ -41,6 +47,38 @@ export default function Dish1({
     recipeIngredient: ingredients,
     recipeInstructions: steps.flatMap((s) => s.items),
   };
+
+
+  const [copied, setCopied] = useState<null | 'ok' | 'err'>(null);
+
+  // What we copy (adjust bullets/format to your needs)
+  const toCopy = useMemo(
+    () => ingredients.map((x) => `• ${x}`).join('\n'),
+    [ingredients]
+  );
+
+  const handleCopy = useCallback(async () => {
+    try {
+      // await navigator.clipboard.writeText(toCopy);
+      const ok = await copyTextMobileSafe(ingredients.map(x => `• ${x}`).join('\n'));
+      setCopied(ok ? 'ok' : 'err');
+
+      console.log("trying to copy");
+      // setCopied('ok');
+    } catch {
+      setCopied('err');
+    } finally {
+      setTimeout(() => setCopied(null), 1200);
+    }
+  }, [toCopy, ingredients]);
+
+
+//   const handleCopy = useCallback(async () => {
+//   const ok = await copyTextMobileSafe(ingredients.map(x => `• ${x}`).join('\n'));
+//   setCopied(ok ? 'ok' : 'err');
+// }, [ingredients]);
+
+
 
 
     steps = [
@@ -106,7 +144,8 @@ export default function Dish1({
        <h1 className="font-bold text-blue-mid1 text-5xl leading-tight tracking-tight">
          szakszuka
         </h1>
-     <div className="grid place-items-center my-2">
+     <div className="grid place-items-center">
+    {/* wave */}
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 392 50"           // <-- matches path width
@@ -166,7 +205,7 @@ export default function Dish1({
       <section className="font-sans font-bold max-w-[760px] w-full mb-10 flex flex-col items-center text-center">
         <div className="flex items-center justify-center gap-3 mb-6">
           <p className="text-blue-mid1 text-2xl sm:text-3xl ">Składniki</p>
-          <Copy className="text-blue-mid1 w-8 h-8" />
+          <CopyUI id="copy" onClick={handleCopy} className="text-blue-mid1 w-8 h-8" />
         </div>
 
         <ul className="space-y-2 text-lg">
@@ -210,6 +249,4 @@ export default function Dish1({
       </section>
     </article>
   );
-
-
 }
