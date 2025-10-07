@@ -14,6 +14,7 @@ import { catering } from " @/domains/catering/data/cateringData"
 import Concepts from " @/domains/concepts/Concepts"
 import { concepts } from " @/domains/concepts/data/konceptyData"
 import Recipes from " @/domains/recipes/Recipes";
+import Contact from " @/domains/contact/Contact";
 
 export default function Page() {
   return (
@@ -34,6 +35,7 @@ export default function Page() {
         <Concepts/>
          <WorkshopScroller items={concepts} bgColour="bg-cocoa-700"/>
          <Recipes/>
+         <Contact/>
      
         {/* <Workshop/> */}
       </main>
