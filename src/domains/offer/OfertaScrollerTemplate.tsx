@@ -1,7 +1,7 @@
 
 import type { Workshop } from "../workshops/data/workshopData";
 import WorkshopImage from "../workshops/WorkshopImage";
-import WorkshopText from "../workshops/WorkshopText";
+import OfferTextTemplate from "./OfferTextTemplate";
 import SwipeRightHint from "../../shared/ui/SwipeRightHint";
 
 // export default function WorkshopScroller({ items }: { items: Workshop[] }) {
@@ -12,10 +12,11 @@ const cx = (...parts: Array<string | false | undefined>) =>
 
 type Props = {
   items: Workshop[];
-  bgColour?: string
+  bgColour?: string;
+  headlineColour: string;
 }
 
-export default function ({items, bgColour} :Props)
+export default function ({items, bgColour, headlineColour} :Props)
 {
   
   return (
@@ -43,7 +44,7 @@ export default function ({items, bgColour} :Props)
            <SwipeRightHint position={'absolute bottom-[0.8rem] right-[1rem] translate-x-[5rem]'} knocks={23} width={300} height={56} strokeWidth={7}/> */}
             <SwipeRightHint position={'absolute bottom-[0.8rem] right-[0.2rem] translate-x-[5rem]'} knocks={3} width={350} height={76} />
           <WorkshopImage {...w.image} priority={i === 0} />
-          <WorkshopText {...w.text}/>
+          <OfferTextTemplate {...w.text} headlineColour={headlineColour}/>
         </div>
       ))}
     </div>

@@ -1,5 +1,7 @@
-export default function WorkshopText(props: { title: string; body: string }) {
-  const { title, body } = props;
+export default function OfferTextTemplate(props: { title: string; body: string, headlineColour: 'text-blue-mid1' }) {
+  const { title, body, headlineColour } = props;
+
+  console.log("💋💋------headline colour: " , headlineColour);
   return (
     <article
       className="
@@ -13,7 +15,8 @@ export default function WorkshopText(props: { title: string; body: string }) {
   <rect width="80" height="8" rx="4" fill="#f2e9db" />
 </svg>
 
-      <p className="font-sans font-bold  text-2xl text-blue-dark mb-3">{title}</p>
+      <p
+  className={`font-sans font-bold text-2xl mb-3  ${headlineColour}`}>{title}</p>
       <p className="font-sans font-bold text-body text-cocoa-700 text-sand-200">{body}</p>
     </article>
   );

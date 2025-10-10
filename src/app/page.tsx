@@ -6,7 +6,7 @@ import Offer from " @/domains/offer/Offer";
 import { workshops } from "../domains/workshops/data/workshopData";
 import { events } from "../domains/events/data/eventsData";
 import HashScrollController from "../shared/ui/HashScrollController";
-import WorkshopScroller from " @/domains/offer/OfertaScroller";
+import WorkshopScroller from " @/domains/offer/OfertaScrollerTemplate";
 import Workshop from " @/domains/workshops/Workshop"
 import EventsHeadlline from " @/domains/events/EventsHeadline"
 import Catering from " @/domains/catering/Catering"
@@ -27,13 +27,13 @@ export default function Page() {
         <About />
         <Offer/>
         <Workshop/>
-        <WorkshopScroller items={workshops} bgColour="bg-blue-mid1"/>
+        <WorkshopScroller items={workshops} bgColour="bg-blue-mid1" headlineColour="text-cocoa-900"/>
         <EventsHeadlline/>
-        <WorkshopScroller items={events} bgColour="bg-cocoa-700" />
+        <WorkshopScroller items={events} bgColour="bg-cocoa-900" headlineColour="text-blue-mid1" />
         <Catering/>
-        <WorkshopScroller items={catering} bgColour="bg-blue-mid1"/>
+        <WorkshopScroller items={catering} bgColour="bg-blue-mid1" headlineColour="text-cocoa-900" />
         <Concepts/>
-         <WorkshopScroller items={concepts} bgColour="bg-cocoa-700"/>
+         <WorkshopScroller items={concepts} bgColour="bg-cocoa-900" headlineColour="text-blue-mid1"/>
          <Recipes/>
          <Contact/>
      

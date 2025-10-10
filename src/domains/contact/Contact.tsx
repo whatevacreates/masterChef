@@ -28,7 +28,7 @@ export default function Contact() {
           </svg>
         </div>
 
-        <h2 className="text-4xl font-semibold tracking-tight">Contact</h2>
+        <h2 className="text-4xl font-semibold tracking-tight">let's get in touch</h2>
 
         <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16">
           {/* Telefon */}
@@ -48,7 +48,7 @@ export default function Contact() {
             className="flex items-center gap-3 hover:text-sand-300 transition"
           >
             <SiInstagram className="w-6 h-6" />
-            <span className="text-lg">@yourprofile</span>
+            <span className="text-lg">@mateuszzielonka</span>
           </a>
 
           {/* Email */}
