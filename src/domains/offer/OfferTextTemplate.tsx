@@ -1,7 +1,6 @@
 export default function OfferTextTemplate(props: { title: string; body: string, headlineColour: 'text-blue-mid1' }) {
   const { title, body, headlineColour } = props;
 
-  console.log("💋💋------headline colour: " , headlineColour);
   return (
     <article
       className="
