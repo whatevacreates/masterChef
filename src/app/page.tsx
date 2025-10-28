@@ -22,7 +22,9 @@ export default function Page() {
       {/* <NavigationBar /> */}
       <main>
         <HashScrollController resetOnReload />
+        <div  className="md:hidden">
         <OverlayWave/>
+        </div>
         <Header />
         <About />
         <Offer/>

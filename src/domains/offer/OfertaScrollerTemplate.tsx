@@ -13,7 +13,7 @@ const cx = (...parts: Array<string | false | undefined>) =>
 type Props = {
   items: Workshop[];
   bgColour?: string;
-  headlineColour: string;
+  headlineColour: "text-blue-mid1";
 }
 
 export default function ({items, bgColour, headlineColour} :Props)
