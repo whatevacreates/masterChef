@@ -47,7 +47,7 @@ export default function Header() {
     muted
     loop
     playsInline
-    className="w-1/3 h-full object-cover"
+    className="w-1/4 h-full object-cover"
   />
   <video
     src="/videos/HEADER.mp4"
@@ -55,7 +55,7 @@ export default function Header() {
     muted
     loop
     playsInline
-    className="w-1/3 h-full object-cover"
+    className="w-1/2 h-full object-cover"
   />
   <video
     src="/videos/HEADER.mp4"
@@ -63,7 +63,7 @@ export default function Header() {
     muted
     loop
     playsInline
-    className="w-1/3 h-full object-cover"
+    className="w-1/4 h-full object-cover"
   />
 </div>
 
@@ -86,8 +86,8 @@ export default function Header() {
         />
         {/* Center title */}
         <div className="absolute inset-x-0 top-[48%] text-center ">
-          <h1 className="font-display text-display-5xl text-light2 md:text-[10rem]">
-           skAtE love Food
+          <h1 className="font-display text-display-5xl text-light2 md:text-[6rem]">
+           skAtE · love · Food
            
           </h1>
         </div>
