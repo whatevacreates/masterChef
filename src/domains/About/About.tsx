@@ -18,15 +18,7 @@ export default function About() {
 
         {/* text */}
         <p className="font-sans font-bold text-body  mt-6 max-w-prose mx-4 text-center text-cocoa-700">
-          jestem Mateusz Zielonka – Surfer Chef. Gotowanie zawsze było moją pasją,
-          choć długo nie wiedziałem, że można z tego żyć. W 2017 roku wygrałem
-          MasterChefa Polska i od tamtej pory kuchnia to moja codzienność.
-          <br /><br />
-          Uwielbiam proste składniki, świeże smaki i dobrą energię przy stole.
-          Poza kuchnią szukam inspiracji na fali, rowerze i w podróży.
-          <br /><br />
-          To miejsce stworzyłem, żeby dzielić się tym, co kocham najbardziej –
-          jedzeniem i pasją do życia.
+          Od zawsze byłem skejtem. Gotować zacząłem wcześnie, jeszcze w dzieciństwie, kiedy największą frajdę sprawiało mi doprawianie posiłków. Byłem też sporym niejadkiem, więc taka zabawa z jedzeniem pobudzała mój apetyt. Dziś wyróżnia mnie brak schematów i otwartość w tym, co robię. Poprzez współpracę mogę wnieść inspirację.
         </p>
 
         {/* photo at the bottom — single wrapper, no overflow, no crop */}
